@@ -1,0 +1,27 @@
+experiment:
+  name: baseline_dry_run
+  output_dir: experiments/out
+
+cache:
+  l1:
+    tier: gpu_hbm
+    capacity_mb: 256
+  l2:
+    tier: cpu_dram_page_cache
+    capacity_mb: 2048
+  l3:
+    tier: nvme
+    capacity_mb: 16384
+
+io:
+  backend_priority: ["posix", "odirect", "gds"]
+  block_size_kb: 128
+
+policy:
+  path_selection: cache_aware
+  prefetch: tier_aware
+  dram_victim_cache: true
+
+metrics:
+  format: jsonl
+  file: experiments/out/metrics.jsonl
